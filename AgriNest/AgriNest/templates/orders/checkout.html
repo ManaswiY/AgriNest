@@ -1,0 +1,127 @@
+{% extends 'base.html' %}
+{% load static i18n %}
+
+{% block content %}
+<div class="container my-5">
+    <h2 class="mb-4">Checkout</h2>
+
+    <!-- Display Django messages -->
+    {% if messages %}
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+            {{ message|safe }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="row">
+        <!-- Checkout Form -->
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">Shipping Details</h5>
+                </div>
+                <div class="card-body">
+                    <form id="checkoutForm" method="post">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="full_name" class="form-label">Full Name</label>
+                            <input type="text" name="full_name" class="form-control" id="full_name"
+                                value="{{ request.user.get_full_name }}" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="phone" class="form-label">Phone</label>
+                            <input type="text" name="phone" class="form-control" id="phone"
+                                value="{{ request.user.profile.mobile_number|default:'' }}">
+                        </div>
+                        <div class="mb-3">
+                            <label for="address" class="form-label">Shipping Address</label>
+                            <textarea name="address" id="address" class="form-control" rows="3" required>{{ request.user.profile.address|default:'' }}</textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="notes" class="form-label">Order Notes (Optional)</label>
+                            <textarea name="notes" id="notes" class="form-control" rows="2"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-success w-100">Place Order</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Order Summary -->
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Order Summary</h5>
+                </div>
+                <div class="card-body">
+                    {% if items %}
+                    <ul class="list-group mb-3">
+                        {% for item in items %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            {{ item.title }} (x{{ item.quantity }})
+                            <span>₹{{ item.subtotal }}</span>
+                        </li>
+                        {% endfor %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center fw-bold">
+                            Total
+                            <span>₹{{ total }}</span>
+                        </li>
+                    </ul>
+                    {% else %}
+                    <p class="text-muted">Your cart is empty.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Handle checkout form submission
+document.getElementById('checkoutForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const formData = new FormData(this);
+
+    fetch("{% url 'orders:checkout' %}", {
+        method: "POST",
+        headers: {
+            'X-CSRFToken': formData.get('csrfmiddlewaretoken'),
+        },
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            // Auto-simulate payment via POST
+            fetch("{% url 'orders:simulate_payment' %}", {
+                method: "POST",
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': formData.get('csrfmiddlewaretoken'),
+                },
+                body: JSON.stringify({ order_id: data.order_id, force: "success" }) // force success for testing
+            })
+            .then(resp => {
+                if (resp.ok) {
+                    // Redirect to order list to show payment success message
+                    window.location.href = "{% url 'orders:order_list' %}";
+                } else {
+                    alert("Payment simulation failed!");
+                }
+            });
+        } else {
+            // Show form errors
+            let errors = "";
+            for (let field in data.errors) {
+                errors += field + ": " + data.errors[field].join(", ") + "\n";
+            }
+            alert("Please fix the following errors:\n" + errors);
+        }
+    })
+    .catch(() => alert("Checkout submission failed!"));
+});
+</script>
+{% endblock %}

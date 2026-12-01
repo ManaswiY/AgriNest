@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<h1 class="mb-4 text-center fw-bold">All Stories</h1>
+
+
+<div id="storyCarousel" class="carousel slide mb-5" data-bs-ride="carousel" data-bs-interval="2500">
+  <div class="carousel-inner">
+    <!-- First Slide -->
+    <div class="carousel-item active">
+      <div class="d-flex justify-content-center">
+        <img src="{% static 'images/stories/story1.png' %}" 
+             class="carousel-img mx-2" alt="Story 1">
+        <img src="{% static 'images/farmer.jpg' %}" 
+             class="carousel-img mx-2" alt="Customer Satisfaction">
+        <img src="{% static 'images/stories/story2.png' %}" 
+             class="carousel-img mx-2" alt="Story 2">
+      
+      </div>
+    </div>
+  </div>
+
+  <!-- Controls -->
+  <button class="carousel-control-prev" type="button" data-bs-target="#storyCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#storyCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon"></span>
+  </button>
+</div>
+<!-- YouTube Embed Section -->
+<div class="text-center mb-5">
+  <h3 class="mb-3">Watch Our Story</h3>
+  <a href="https://youtu.be/SFYyZ6wzvc8" target="_blank">
+    <img src="https://img.youtube.com/vi/SFYyZ6wzvc8/hqdefault.jpg" 
+         alt="Watch on YouTube" 
+         class="img-fluid rounded shadow">
+  </a>
+  <p class="mt-2">
+    <a href="https://youtu.be/SFYyZ6wzvc8" target="_blank" class="btn btn-danger">
+      ▶ Watch on YouTube
+    </a>
+  </p>
+</div>
+
+
+
+
+<!-- Stories List -->
+<ul>
+  {% for story in stories %}
+    <li>
+      <a href="{% url 'stories:story_detail' story.pk %}">{{ story.title }}</a>
+      by {{ story.author.username }} ({{ story.created_at|date:"d M Y" }})
+
+      {% if user.is_authenticated %}
+        <!-- Inline Comment Form -->
+        <form method="post" action="{% url 'stories:add_comment' story.pk %}" style="display:inline;">
+          {% csrf_token %}
+          <input type="text" name="comment" placeholder="Add comment" required>
+          <button type="submit">Comment</button>
+        </form>
+
+        <!-- Inline Rating Form -->
+        <form method="post" action="{% url 'stories:add_rating' story.pk %}" style="display:inline;">
+          {% csrf_token %}
+          <select name="rating" required>
+            <option value="">Rate</option>
+            {% for i in "12345" %}
+              <option value="{{ i }}">{{ i }}</option>
+            {% endfor %}
+          </select>
+          <button type="submit">Rate</button>
+        </form>
+      {% endif %}
+    </li>
+  {% empty %}
+    <li>No stories yet.</li>
+  {% endfor %}
+</ul>
+
+
+<style>
+.carousel-img {
+  width: 30%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  transition: transform 0.4s ease-in-out;
+}
+.carousel-img:hover {
+  transform: scale(1.05);
+}
+.carousel-inner {
+  transition: transform 1s ease-in-out;
+}
+</style>
+
+{% endblock %}

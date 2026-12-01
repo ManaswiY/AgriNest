@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}Edit Profile - {{ block.super }}{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card shadow-sm p-4">
+        <h2 class="text-center text-success mb-4">{% trans "Edit Profile" %}</h2>
+        
+        <form method="post" enctype="multipart/form-data">
+          {% csrf_token %}
+          
+          <!-- User basic info -->
+          <h5 class="mb-2">{% trans "Basic Info" %}</h5>
+          <div class="mb-3">
+            {{ user_form.first_name.label_tag }}
+            {{ user_form.first_name }}
+          </div>
+          <div class="mb-3">
+            {{ user_form.last_name.label_tag }}
+            {{ user_form.last_name }}
+          </div>
+          <div class="mb-3">
+            {{ user_form.email.label_tag }}
+            {{ user_form.email }}
+          </div>
+          <div class="mb-3">
+            {{ user_form.mobile_number.label_tag }}
+            {{ user_form.mobile_number }}
+          </div>
+
+          <!-- Profile extra info -->
+          <h5 class="mt-4 mb-2">{% trans "Profile Info" %}</h5>
+          <div class="mb-3">
+            {{ profile_form.address.label_tag }}
+            {{ profile_form.address }}
+          </div>
+          <div class="mb-3">
+            {{ profile_form.farm_size.label_tag }}
+            {{ profile_form.farm_size }}
+          </div>
+          <div class="mb-3">
+            {{ profile_form.district.label_tag }}
+            {{ profile_form.district }}
+          </div>
+          <div class="mb-3">
+            {{ profile_form.photo.label_tag }}
+            {% if user.profile.photo %}
+              <br>
+              <img src="{{ user.profile.photo.url }}" alt="Profile Photo" class="img-thumbnail mb-2" width="150">
+            {% endif %}
+            {{ profile_form.photo }}
+          </div>
+
+          <div class="text-center mt-3">
+            <button type="submit" class="btn btn-success">{% trans "Save Changes" %}</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

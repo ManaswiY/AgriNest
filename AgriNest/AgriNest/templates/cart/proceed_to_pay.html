@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load i18n %} 
+
+{% block content %}
+{# The translation for this is working, but it's kept here for completeness #}
+<h2 class="mb-4">💳 {% trans "Proceed to Pay" %}</h2>
+
+<div class="card shadow-sm p-4">
+    {# FIX: Use blocktrans and pass the price variable to make the whole sentence translatable #}
+    {% blocktrans with total=cart.get_total_price %}
+    <p class="fs-5">Your total amount is <strong>₹{{ total }}</strong>.</p>
+    {% endblocktrans %}
+    
+    {# The translation for this alert is already working #}
+    <div class="alert alert-info">
+        🔔 {% trans "This is a placeholder. Payment gateway integration will be added later." %}
+    </div>
+    
+    {# The translation for this button is already working #}
+    <button class="btn btn-success btn-lg">{% trans "Pay Now" %}</button>
+</div>
+{% endblock %}

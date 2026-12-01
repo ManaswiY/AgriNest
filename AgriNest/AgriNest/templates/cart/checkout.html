@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% load i18n %}        
+
+{% block content %}
+<h2 class="mb-4">📦 {% trans "Checkout" %}</h2>
+
+<table class="table table-striped shadow-sm bg-white">
+    <thead class="table-dark">
+        <tr>
+            <th>{% trans "Product" %}</th>
+            <th>{% trans "Qty" %}</th>
+            <th>{% trans "Price" %}</th>
+            <th>{% trans "Total" %}</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in cart %}
+        <tr>
+            <td>{{ item.product.name }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>₹{{ item.price }}</td>
+            <td class="fw-bold">₹{{ item.total_price }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<div class="text-end mt-3">
+    <h4>
+        {% blocktrans with total=cart.get_total_price %}
+            Grand Total: <span class="text-success">₹{{ total }}</span>
+        {% endblocktrans %}
+    </h4>
+    <a href="{% url 'cart:proceed_to_pay' %}" class="btn btn-primary btn-lg mt-2">
+        💳 {% trans "Proceed to Pay" %}
+    </a>
+</div>
+{% endblock %}

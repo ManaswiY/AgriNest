@@ -1,0 +1,25 @@
+{% extends 'base.html' %} 
+{% load i18n %}
+{% block title %}{% trans "Zero-Waste Surplus" %}{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">{% trans "Zero-Waste Surplus" %}</h1>
+<div class="row">
+  {% for item in items %}
+  <div class="col-md-3">
+    <div class="card mb-4 shadow-sm">
+      {% if item.product.image %}
+        <img src="{{ item.product.image.url }}" class="card-img-top" alt="{{ item.product.name }}">
+      {% endif %}
+      <div class="card-body">
+        <h5 class="card-title">{% trans item.product.name %}</h5>
+        <p>{% trans "Discount Price" %}: ₹{{ item.discounted_price }}</p>
+        <p>{% trans "Expiry" %}: {{ item.expiry_date }}</p>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <p>{% trans "No surplus items." %}</p>
+  {% endfor %}
+</div>
+{% endblock %}

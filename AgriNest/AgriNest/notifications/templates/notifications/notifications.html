@@ -1,0 +1,723 @@
+{% extends 'base.html' %}
+{% load static i18n %}
+
+{% block title %}{% trans "Notifications" %} - AgriNest{% endblock %}
+
+{% block content %}
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+    /* Enhanced notification styles */
+    .notifications-container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 0 15px;
+    }
+    
+    .notification-header {
+        background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+        color: white;
+        border-radius: 20px 20px 0 0;
+        padding: 25px 30px;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .notification-header::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -50%;
+        width: 100%;
+        height: 200%;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="3" fill="rgba(255,255,255,0.1)"/><circle cx="80" cy="40" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="40" cy="80" r="2.5" fill="rgba(255,255,255,0.1)"/></svg>');
+        animation: float 20s linear infinite;
+    }
+    
+    @keyframes float {
+        0% { transform: translateX(-100px) rotate(0deg); }
+        100% { transform: translateX(100px) rotate(360deg); }
+    }
+    
+    .notification-card {
+        background: white;
+        border-radius: 0 0 20px 20px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        border: none;
+        overflow: hidden;
+    }
+    
+    /* Enhanced notification items */
+    .notification-unread {
+        background: linear-gradient(90deg, rgba(33, 150, 243, 0.05) 0%, rgba(255, 255, 255, 1) 10%);
+        border-left: 5px solid #2196f3;
+        box-shadow: 0 4px 20px rgba(33, 150, 243, 0.1);
+        position: relative;
+    }
+    
+    .notification-unread::before {
+        content: '';
+        position: absolute;
+        left: -5px;
+        top: 0;
+        width: 5px;
+        height: 100%;
+        background: linear-gradient(45deg, #2196f3, #64b5f6);
+        animation: shimmer 2s ease-in-out infinite alternate;
+    }
+    
+    @keyframes shimmer {
+        0% { opacity: 0.5; }
+        100% { opacity: 1; }
+    }
+    
+    .notification-item {
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        border-radius: 16px;
+        padding: 24px;
+        margin-bottom: 16px;
+        background: white;
+        border: 1px solid rgba(0, 0, 0, 0.04);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .notification-item:hover {
+        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.1);
+        transform: translateY(-4px) scale(1.01);
+        border-color: rgba(40, 167, 69, 0.2);
+    }
+    
+    .notification-actions {
+        opacity: 0;
+        transition: all 0.3s ease;
+        transform: translateX(10px);
+    }
+    
+    .notification-item:hover .notification-actions {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    
+    .notification-icon {
+        transition: all 0.4s ease;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .notification-icon::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+        transform: rotate(45deg);
+        transition: all 0.5s ease;
+        opacity: 0;
+    }
+    
+    .notification-item:hover .notification-icon {
+        transform: scale(1.15) rotate(-5deg);
+    }
+    
+    .notification-item:hover .notification-icon::before {
+        opacity: 1;
+        left: 100%;
+    }
+    
+    /* Enhanced tabs */
+    .nav-tabs {
+        border: none;
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        border-radius: 15px 15px 0 0;
+        padding: 8px;
+    }
+    
+    .nav-tabs .nav-link {
+        border: none;
+        border-radius: 10px;
+        margin: 0 4px;
+        padding: 12px 24px;
+        transition: all 0.3s ease;
+        color: #666;
+        font-weight: 500;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .nav-tabs .nav-link::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+        transition: all 0.5s ease;
+    }
+    
+    .nav-tabs .nav-link:hover::before {
+        left: 100%;
+    }
+    
+    .nav-tabs .nav-link.active {
+        background: linear-gradient(135deg, #28a745, #20c997);
+        color: white;
+        box-shadow: 0 4px 15px rgba(40, 167, 69, 0.4);
+        transform: translateY(-2px);
+    }
+    
+    /* Enhanced buttons */
+    .btn-success {
+        background: linear-gradient(135deg, #28a745, #20c997);
+        border: none;
+        border-radius: 12px;
+        padding: 10px 20px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .btn-success:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(40, 167, 69, 0.4);
+    }
+    
+    .btn-primary {
+        background: linear-gradient(135deg, #007bff, #0056b3);
+        border: none;
+        border-radius: 12px;
+        padding: 10px 20px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(0, 123, 255, 0.4);
+    }
+    
+    .btn-outline-secondary {
+        border-radius: 10px;
+        border-width: 2px;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-outline-secondary:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    }
+    
+    /* Enhanced badges */
+    .badge {
+        border-radius: 12px;
+        padding: 6px 12px;
+        font-weight: 600;
+        animation: pulse-soft 2s ease-in-out infinite;
+    }
+    
+    @keyframes pulse-soft {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+    }
+    
+    /* Empty state enhancement */
+    .empty-state {
+        text-align: center;
+        padding: 80px 20px;
+        background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+        border-radius: 20px;
+        margin: 20px 0;
+    }
+    
+    .empty-state i {
+        font-size: 4.5rem;
+        color: #6c757d;
+        margin-bottom: 25px;
+        opacity: 0.7;
+        animation: float-gentle 3s ease-in-out infinite alternate;
+    }
+    
+    @keyframes float-gentle {
+        0% { transform: translateY(0px); }
+        100% { transform: translateY(-10px); }
+    }
+    
+    /* Responsive improvements */
+    @media (max-width: 768px) {
+        .notifications-container { padding: 0 10px; }
+        .notification-header { padding: 20px; border-radius: 15px 15px 0 0; }
+        .notification-card { border-radius: 0 0 15px 15px; }
+        .notification-item { padding: 20px 16px; }
+        .notification-actions { opacity: 1; transform: translateX(0); }
+    }
+    
+    /* Loading animation */
+    .loading-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(5px);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+    }
+    
+    .loading-spinner {
+        width: 50px;
+        height: 50px;
+        border: 4px solid #f3f3f3;
+        border-top: 4px solid #28a745;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+    }
+    
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+    
+    /* Notification type indicators */
+    .notification-type-order { border-left-color: #28a745 !important; }
+    .notification-type-product { border-left-color: #17a2b8 !important; }
+    .notification-type-support { border-left-color: #ffc107 !important; }
+    .notification-type-system { border-left-color: #6f42c1 !important; }
+    
+    /* Action button improvements */
+    .btn-sm {
+        border-radius: 8px;
+        padding: 6px 12px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-sm:hover {
+        transform: translateY(-1px);
+    }
+    
+    .btn-outline-primary:hover { box-shadow: 0 3px 10px rgba(0, 123, 255, 0.3); }
+    .btn-outline-success:hover { box-shadow: 0 3px 10px rgba(40, 167, 69, 0.3); }
+    .btn-outline-danger:hover { box-shadow: 0 3px 10px rgba(220, 53, 69, 0.3); }
+</style>
+
+<!-- Loading Overlay -->
+<div class="loading-overlay" id="loadingOverlay">
+    <div class="loading-spinner"></div>
+</div>
+
+<div class="notifications-container">
+    <!-- Enhanced Header -->
+    <div class="notification-header">
+        <div class="d-flex justify-content-between align-items-center flex-wrap">
+            <div>
+                <h2 class="mb-2 d-flex align-items-center">
+                    <i class="fas fa-bell me-3"></i>
+                    {% trans "Notifications" %}
+                </h2>
+                <p class="mb-0 opacity-90">
+                    {% trans "Stay updated with your latest activities" %}
+                </p>
+            </div>
+            <div class="btn-group mt-3 mt-md-0" role="group">
+                <button type="button" class="btn btn-success btn-sm" onclick="markAllAsRead()">
+                    <i class="fas fa-check-double me-2"></i>
+                    {% trans "Mark All Read" %}
+                </button>
+                <button type="button" class="btn btn-primary btn-sm" onclick="refreshNotifications()">
+                    <i class="fas fa-sync-alt me-2"></i>
+                    {% trans "Refresh" %}
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Notification Card -->
+    <div class="notification-card">
+        <!-- Enhanced Filter Tabs -->
+        <div class="card-header bg-transparent border-0 p-0">
+            <ul class="nav nav-tabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link {% if filter_status == 'all' or not filter_status %}active{% endif %}" 
+                       href="?status=all&type={{ filter_type|default:'all' }}">
+                        {% trans "All" %}
+                        {% if total_count %}
+                            <span class="badge bg-white text-dark ms-2">{{ total_count }}</span>
+                        {% endif %}
+                    </a>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link {% if filter_status == 'unread' %}active{% endif %}" 
+                       href="?status=unread&type={{ filter_type|default:'all' }}">
+                        {% trans "Unread" %}
+                        {% if unread_count %}
+                            <span class="badge bg-danger ms-2">{{ unread_count }}</span>
+                        {% endif %}
+                    </a>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link {% if filter_status == 'read' %}active{% endif %}" 
+                       href="?status=read&type={{ filter_type|default:'all' }}">
+                        {% trans "Read" %}
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Card Body -->
+        <div class="card-body p-4">
+            <!-- Enhanced Type Filters -->
+            <div class="row mb-4">
+                <div class="col-12">
+                    <h6 class="text-muted mb-3 fw-bold">
+                        <i class="fas fa-filter me-2 text-primary"></i>
+                        {% trans "Filter by Type:" %}
+                    </h6>
+                    <div class="btn-group flex-wrap" role="group">
+                        <input type="radio" class="btn-check" name="typeFilter" id="type_all" 
+                               {% if filter_type == 'all' or not filter_type %}checked{% endif %} 
+                               onchange="filterByType('all')">
+                        <label class="btn btn-outline-secondary btn-sm" for="type_all">
+                            <i class="fas fa-list me-1"></i>
+                            {% trans "All" %}
+                        </label>
+
+                        <input type="radio" class="btn-check" name="typeFilter" id="type_order" 
+                               {% if filter_type == 'order' %}checked{% endif %} 
+                               onchange="filterByType('order')">
+                        <label class="btn btn-outline-secondary btn-sm" for="type_order">
+                            <i class="fas fa-shopping-cart me-1"></i>
+                            {% trans "Orders" %}
+                        </label>
+
+                        <input type="radio" class="btn-check" name="typeFilter" id="type_product" 
+                               {% if filter_type == 'product' %}checked{% endif %} 
+                               onchange="filterByType('product')">
+                        <label class="btn btn-outline-secondary btn-sm" for="type_product">
+                            <i class="fas fa-box me-1"></i>
+                            {% trans "Products" %}
+                        </label>
+
+                        <input type="radio" class="btn-check" name="typeFilter" id="type_support" 
+                               {% if filter_type == 'support' %}checked{% endif %} 
+                               onchange="filterByType('support')">
+                        <label class="btn btn-outline-secondary btn-sm" for="type_support">
+                            <i class="fas fa-headset me-1"></i>
+                            {% trans "Support" %}
+                        </label>
+
+                        <input type="radio" class="btn-check" name="typeFilter" id="type_system" 
+                               {% if filter_type == 'system' %}checked{% endif %} 
+                               onchange="filterByType('system')">
+                        <label class="btn btn-outline-secondary btn-sm" for="type_system">
+                            <i class="fas fa-cog me-1"></i>
+                            {% trans "System" %}
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Enhanced Notifications List -->
+            <div id="notificationsList">
+                {% if notifications %}
+                    {% for notification in notifications %}
+                    <div class="notification-item notification-type-{{ notification.notification_type }} {% if not notification.is_read %}notification-unread{% endif %}" 
+                         data-notification-id="{{ notification.id }}">
+                        <div class="d-flex align-items-start">
+                            <div class="flex-shrink-0 me-3">
+                                <div class="notification-icon bg-{% if notification.notification_type == 'order' %}success{% elif notification.notification_type == 'product' %}info{% elif notification.notification_type == 'support' %}warning{% else %}primary{% endif %} rounded-circle d-flex align-items-center justify-content-center" 
+                                     style="width: 52px; height: 52px;">
+                                    {% if notification.notification_type == 'order' %}
+                                        <i class="fas fa-shopping-cart text-white fs-5"></i>
+                                    {% elif notification.notification_type == 'product' %}
+                                        <i class="fas fa-box text-white fs-5"></i>
+                                    {% elif notification.notification_type == 'support' %}
+                                        <i class="fas fa-headset text-white fs-5"></i>
+                                    {% else %}
+                                        <i class="fas fa-bell text-white fs-5"></i>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <div class="flex-grow-1">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <h6 class="mb-0 fw-bold text-dark">{{ notification.title }}</h6>
+                                    <small class="text-muted fw-medium">{{ notification.time_since_created }}</small>
+                                </div>
+                                <p class="text-muted mb-3 lh-base">{{ notification.message }}</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="badge bg-light text-dark border fw-medium">
+                                        {{ notification.get_notification_type_display }}
+                                    </span>
+                                    <div class="notification-actions">
+                                        {% if notification.link %}
+                                        <a href="{{ notification.link }}" class="btn btn-sm btn-outline-primary me-2" 
+                                           onclick="markAsRead({{ notification.id }})">
+                                            <i class="fas fa-eye me-1"></i>
+                                            {% trans "View" %}
+                                        </a>
+                                        {% endif %}
+                                        {% if not notification.is_read %}
+                                        <button type="button" class="btn btn-sm btn-outline-success me-2" 
+                                                onclick="markAsRead({{ notification.id }})"
+                                                title="{% trans 'Mark as read' %}">
+                                            <i class="fas fa-check"></i>
+                                        </button>
+                                        {% endif %}
+                                        <button type="button" class="btn btn-sm btn-outline-danger" 
+                                                onclick="deleteNotification({{ notification.id }})"
+                                                title="{% trans 'Delete' %}">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            {% if not notification.is_read %}
+                            <div class="flex-shrink-0 ms-2">
+                                <i class="fas fa-circle text-primary" style="font-size: 10px;" title="{% trans 'Unread' %}"></i>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endfor %}
+
+                    <!-- Enhanced Pagination -->
+                    {% if notifications.has_other_pages %}
+                    <nav aria-label="{% trans 'Notifications pagination' %}" class="mt-5">
+                        <ul class="pagination justify-content-center">
+                            {% if notifications.has_previous %}
+                                <li class="page-item">
+                                    <a class="page-link border-0 rounded-pill me-1" href="?page={{ notifications.previous_page_number }}&status={{ filter_status|default:'all' }}&type={{ filter_type|default:'all' }}">
+                                        <i class="fas fa-chevron-left me-1"></i>
+                                        {% trans "Previous" %}
+                                    </a>
+                                </li>
+                            {% endif %}
+
+                            {% for num in notifications.paginator.page_range %}
+                                {% if notifications.number == num %}
+                                    <li class="page-item active">
+                                        <span class="page-link border-0 rounded-pill mx-1" style="background: linear-gradient(135deg, #28a745, #20c997);">{{ num }}</span>
+                                    </li>
+                                {% elif num > notifications.number|add:'-3' and num < notifications.number|add:'3' %}
+                                    <li class="page-item">
+                                        <a class="page-link border-0 rounded-pill mx-1" href="?page={{ num }}&status={{ filter_status|default:'all' }}&type={{ filter_type|default:'all' }}">{{ num }}</a>
+                                    </li>
+                                {% endif %}
+                            {% endfor %}
+
+                            {% if notifications.has_next %}
+                                <li class="page-item">
+                                    <a class="page-link border-0 rounded-pill ms-1" href="?page={{ notifications.next_page_number }}&status={{ filter_status|default:'all' }}&type={{ filter_type|default:'all' }}">
+                                        {% trans "Next" %}
+                                        <i class="fas fa-chevron-right ms-1"></i>
+                                    </a>
+                                </li>
+                            {% endif %}
+                        </ul>
+                    </nav>
+                    {% endif %}
+                {% else %}
+                    <!-- Enhanced Empty State -->
+                    <div class="empty-state">
+                        <i class="fas fa-bell-slash"></i>
+                        <h4 class="text-muted mb-3 fw-bold">
+                            {% trans "No notifications found" %}
+                        </h4>
+                        <p class="text-muted mb-4 fs-6">
+                            {% if filter_status == 'unread' %}
+                                {% trans "You're all caught up! No unread notifications." %}
+                            {% else %}
+                                {% trans "You don't have any notifications yet." %}
+                            {% endif %}
+                        </p>
+                        {% if filter_status != 'all' or filter_type != 'all' %}
+                        <a href="{% url 'notifications:list' %}" class="btn btn-primary rounded-pill px-4">
+                            <i class="fas fa-list me-2"></i>
+                            {% trans "Show All Notifications" %}
+                        </a>
+                        {% endif %}
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Enhanced JavaScript -->
+<script>
+function showLoading() {
+    document.getElementById('loadingOverlay').style.display = 'flex';
+}
+
+function hideLoading() {
+    document.getElementById('loadingOverlay').style.display = 'none';
+}
+
+// CSRF token helper
+function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+        const cookies = document.cookie.split(';');
+        for (let i = 0; i < cookies.length; i++) {
+            const cookie = cookies[i].trim();
+            if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                break;
+            }
+        }
+    }
+    return cookieValue;
+}
+
+// Enhanced notification feedback
+function showFeedback(message, type = 'success') {
+    const alertDiv = document.createElement('div');
+    alertDiv.className = `alert alert-${type} alert-dismissible fade show position-fixed`;
+    alertDiv.style.cssText = 'top: 30px; right: 30px; z-index: 9999; min-width: 320px; border-radius: 12px; box-shadow: 0 8px 25px rgba(0,0,0,0.15);';
+    alertDiv.innerHTML = `
+        <div class="d-flex align-items-center">
+            <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'} me-2 fs-5"></i>
+            <span>${message}</span>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    `;
+    
+    document.body.appendChild(alertDiv);
+    setTimeout(() => {
+        if (alertDiv && alertDiv.parentNode) {
+            alertDiv.remove();
+        }
+    }, 5000);
+}
+
+// Mark single notification as read
+function markAsRead(notificationId) {
+    showLoading();
+    
+    fetch(`/notifications/mark-as-read/${notificationId}/`, {
+        method: 'POST',
+        headers: {
+            'X-CSRFToken': getCookie('csrftoken'),
+            'X-Requested-With': 'XMLHttpRequest',
+        },
+    })
+    .then(response => response.json())
+    .then(data => {
+        hideLoading();
+        if (data.success) {
+            const item = document.querySelector(`[data-notification-id="${notificationId}"]`);
+            if (item) {
+                item.classList.remove('notification-unread');
+                const unreadIndicator = item.querySelector('.fa-circle');
+                if (unreadIndicator && unreadIndicator.parentElement.classList.contains('flex-shrink-0')) {
+                    unreadIndicator.parentElement.remove();
+                }
+                const markReadBtn = item.querySelector('.btn-outline-success');
+                if (markReadBtn) {
+                    markReadBtn.style.opacity = '0';
+                    setTimeout(() => markReadBtn.remove(), 300);
+                }
+            }
+            showFeedback('{% trans "Notification marked as read" %}', 'success');
+        }
+    })
+    .catch(error => {
+        hideLoading();
+        console.error('Error:', error);
+        showFeedback('{% trans "An error occurred" %}', 'danger');
+    });
+}
+
+// Mark all notifications as read
+function markAllAsRead() {
+    if (!confirm('{% trans "Mark all notifications as read?" %}')) return;
+    
+    showLoading();
+    
+    fetch('/notifications/mark-all-as-read/', {
+        method: 'POST',
+        headers: {
+            'X-CSRFToken': getCookie('csrftoken'),
+            'X-Requested-With': 'XMLHttpRequest',
+        },
+    })
+    .then(response => response.json())
+    .then(data => {
+        hideLoading();
+        if (data.success) {
+            showFeedback('{% trans "All notifications marked as read" %}', 'success');
+            setTimeout(() => location.reload(), 1800);
+        }
+    })
+    .catch(error => {
+        hideLoading();
+        console.error('Error:', error);
+        showFeedback('{% trans "An error occurred" %}', 'danger');
+    });
+}
+
+// Delete notification
+function deleteNotification(notificationId) {
+    if (!confirm('{% trans "Are you sure you want to delete this notification?" %}')) return;
+    
+    showLoading();
+    
+    fetch(`/notifications/delete/${notificationId}/`, {
+        method: 'POST',
+        headers: {
+            'X-CSRFToken': getCookie('csrftoken'),
+            'X-Requested-With': 'XMLHttpRequest',
+        },
+    })
+    .then(response => response.json())
+    .then(data => {
+        hideLoading();
+        if (data.success) {
+            const item = document.querySelector(`[data-notification-id="${notificationId}"]`);
+            if (item) {
+                item.style.transition = 'all 0.6s ease';
+                item.style.opacity = '0';
+                item.style.transform = 'translateX(-100%) scale(0.8)';
+                setTimeout(() => {
+                    item.remove();
+                    const remaining = document.querySelectorAll('.notification-item');
+                    if (remaining.length === 0) {
+                        location.reload();
+                    }
+                }, 600);
+            }
+            showFeedback('{% trans "Notification deleted" %}', 'success');
+        }
+    })
+    .catch(error => {
+        hideLoading();
+        console.error('Error:', error);
+        showFeedback('{% trans "An error occurred" %}', 'danger');
+    });
+}
+
+// Filter by type
+function filterByType(type) {
+    showLoading();
+    const currentStatus = '{{ filter_status|default:"all" }}';
+    setTimeout(() => {
+        window.location.href = `?status=${currentStatus}&type=${type}`;
+    }, 300);
+}
+
+// Refresh notifications
+function refreshNotifications() {
+    showFeedback('{% trans "Refreshing..." %}', 'info');
+    showLoading();
+    setTimeout(() => location.reload(), 1000);
+}
+</script>
+{% endblock %}

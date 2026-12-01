@@ -1,0 +1,554 @@
+# Telugu translations for AgriNest
+# Copyright (C) 2025
+# This file is distributed under the same license as the AgriNest project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2025.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: AgriNest 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-10-01 19:19+0530\n"
+"PO-Revision-Date: 2025-09-18 20:00+0530\n"
+"Last-Translator: Your Name <you@example.com>\n"
+"Language-Team: Telugu\n"
+"Language: te\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: accounts/views.py:75
+msgid "Account verified successfully!"
+msgstr "ఖాతా విజయవంతంగా ధృవీకరించబడింది!"
+
+#: accounts/views.py:78
+msgid "Invalid or expired OTP"
+msgstr "చెల్లని లేదా గడువు ముగిసిన OTP"
+
+#: accounts/views.py:81
+msgid "User not found"
+msgstr "వినియోగదారు కనుగొనబడలేదు"
+
+#: accounts/views.py:83
+msgid "Please enter a valid OTP"
+msgstr "దయచేసి సరైన OTPని నమోదు చేయండి"
+
+#: accounts/views.py:107
+msgid "No pending OTP found for this number."
+msgstr "ఈ సంఖ్యకు పెండింగ్‌లో ఉన్న OTP కనుగొనబడలేదు."
+
+#: accounts/views.py:123
+msgid "Invalid username or password."
+msgstr "చెల్లని వినియోగదారు పేరు లేదా పాస్‌వర్డ్."
+
+#: accounts/views.py:132
+msgid "Logged out successfully."
+msgstr "విజయవంతంగా లాగ్ అవుట్ అయ్యారు."
+
+#: notifications/templates/notifications/notifications.html:4
+msgid "Notifications"
+msgstr "ప్రకటనలు"
+
+#: notifications/templates/notifications/notifications.html:327
+msgid "Stay updated with your latest activities"
+msgstr "మీ తాజా కార్యకలాపాలతో అప్డేట్‌గా ఉండండి"
+
+#: notifications/templates/notifications/notifications.html:333
+msgid "Mark All Read"
+msgstr "అన్నీ చదివినట్లుగా గుర్తించు"
+
+#: notifications/templates/notifications/notifications.html:337
+msgid "Refresh"
+msgstr "రిఫ్రెష్"
+
+#: notifications/templates/notifications/notifications.html:351
+#: templates/products/home.html:23
+
+msgid "All"
+msgstr "అన్నీ"
+
+#: notifications/templates/notifications/notifications.html:360
+msgid "Unread"
+msgstr "చదవని"
+
+#: notifications/templates/notifications/notifications.html:369
+msgid "Read"
+msgstr "చదివినవి"
+
+#: notifications/templates/notifications/notifications.html:382
+msgid "Filter by Type:"
+msgstr "రకం ద్వారా ఫిల్టర్ చేయండి:"
+
+#: notifications/templates/notifications/notifications.html:398
+msgid "Orders"
+msgstr "ఆర్డర్లు"
+
+#: notifications/templates/notifications/notifications.html:414
+msgid "Support"
+msgstr "మద్దతు"
+
+#: notifications/templates/notifications/notifications.html:422
+msgid "System"
+msgstr "వ్యవస్థ"
+
+#: notifications/templates/notifications/notifications.html:464
+#: templates/products/product_list.html:61
+
+msgid "View"
+msgstr "చూడండి"
+
+#: notifications/templates/notifications/notifications.html:470
+msgid "Mark as read"
+msgstr "చదివినట్లుగా గుర్తించండి"
+
+#: notifications/templates/notifications/notifications.html:476
+msgid "Delete"
+msgstr "తొలగించు"
+
+#: notifications/templates/notifications/notifications.html:499
+#: templates/products/product_list.html:83
+
+msgid "Previous"
+msgstr "మునుపటి"
+
+#: notifications/templates/notifications/notifications.html:519
+#: templates/products/product_list.html:93
+msgid "Next"
+msgstr "తదుపరి"
+
+#: notifications/templates/notifications/notifications.html:532
+msgid "No notifications found"
+msgstr "ప్రకటనలు కనుగొనబడలేదు"
+
+#: templates/includes/navbar.html:162
+msgid "AgriNest Logo"
+msgstr "అగ్రినెస్ట్ లోగో"
+
+#: templates/includes/navbar.html:164
+msgid "AgriNest"
+msgstr "అగ్రినెస్ట్"
+
+#: templates/includes/navbar.html:179
+msgid "Home"
+msgstr "నివాసము"
+
+#: templates/includes/navbar.html:186
+#: templates/products/product_list.html:8
+msgid "Products"
+msgstr "ఉత్పత్తులు"
+
+#: templates/includes/navbar.html:193
+msgid "Zero-Waste"
+msgstr "జీరో వ్యర్థాలు"
+
+#: templates/includes/navbar.html:200
+#: templates/pages/about.html:21
+msgid "Support Pools"
+msgstr "మద్దతు నిధులు"
+
+#: templates/includes/navbar.html:207
+msgid "Stories"
+msgstr "కథలు"
+
+#: templates/includes/navbar.html:214
+msgid "About"
+msgstr "గురించి"
+
+#: templates/includes/navbar.html:270
+msgid "My Profile"
+msgstr "నా ప్రొఫైల్"
+
+#: templates/includes/navbar.html:275
+msgid "My Orders"
+msgstr "నా ఆర్డర్లు"
+
+#: templates/includes/navbar.html:280
+msgid "Settings"
+msgstr "సెట్టింగ్‌లు"
+
+#: templates/includes/navbar.html:286
+msgid "Add Product"
+msgstr "ఉత్పత్తి జోడించు"
+
+#: templates/includes/navbar.html:295
+msgid "Logout"
+msgstr "లాగ్ అవుట్"
+
+#: templates/includes/navbar.html:304
+msgid "Login"
+msgstr "లాగిన్"
+
+#: templates/includes/navbar.html:309
+msgid "Sign Up"
+msgstr "సైన్ అప్"
+
+# ---------- CART / CHECKOUT ----------
+#: templates/cart/cart_detail.html:5
+msgid "Your Cart"
+msgstr "మీ కార్ట్"
+
+#: templates/cart/cart_detail.html:12
+msgid "Product"
+msgstr "ఉత్పత్తి"
+
+#: templates/cart/cart_detail.html:13
+msgid "Image"
+msgstr "చిత్రం"
+
+#: templates/cart/cart_detail.html:14
+msgid "Qty"
+msgstr "పరిమాణం"
+
+#: templates/cart/cart_detail.html:15
+msgid "Unit Price"
+msgstr "ఒక్కొక్కటి ధర"
+
+#: templates/cart/cart_detail.html:16
+msgid "Total"
+msgstr "మొత్తం"
+
+#: templates/cart/cart_detail.html:36
+msgid "Remove"
+msgstr "తీసేయి"
+
+#: templates/cart/cart_detail.html:44
+msgid "Total Items:"
+msgstr "మొత్తం అంశాలు:"
+
+#: templates/cart/cart_detail.html:47
+msgid "Subtotal:"
+msgstr "ఉప మొత్తం:"
+
+#: templates/cart/cart_detail.html:52
+msgid "Proceed to Pay"
+msgstr "చెల్లించడానికి కొనసాగించండి"
+
+#: templates/cart/cart_detail.html:55
+msgid "Back to Products"
+msgstr "ఉత్పత్తులకు వెనక్కి"
+
+#: templates/cart/cart_detail.html:61
+msgid "Your cart is empty."
+msgstr "ప్రస్తుతం మీ కార్ట్ ఖాళీగా ఉంది"
+
+#: templates/cart/cart_detail.html:64
+msgid "Continue Shopping"
+msgstr "షాపింగ్ కొనసాగించండి"
+
+#: templates/cart/checkout.html:5
+msgid "Checkout"
+msgstr "చెకౌట్"
+
+#: templates/cart/checkout.html:12
+msgid "Price"
+msgstr "ధర"
+
+#: templates/cart/checkout.html:30
+msgid "Grand Total: <span class=\"text-success\">₹%(total)s</span>"
+msgstr "మొత్తం మొత్తం: <span class=\"text-success\">₹%(total)s</span>"
+
+#: templates/cart/proceed_to_pay.html:20
+msgid "Pay Now"
+msgstr "ఇప్పుడే చెల్లించండి"
+
+#: templates/products/home.html:6
+msgid "Welcome to AgriNest"
+msgstr "అగ్రి నెస్ట్‌కు స్వాగతం"
+
+#: templates/products/home.html:11
+msgid "Season Offers"
+msgstr "సీజన్ ఆఫర్లు"
+
+#: templates/products/home.html:21
+msgid "Add to Cart"
+msgstr "కార్ట్‌లో వేసుకోండి"
+
+#: templates/products/home.html:25
+msgid "No featured products yet."
+msgstr "ఇంకా ఫీచర్ చేయబడిన ఉత్పత్తులు లేవు"
+
+#: templates/support/pool_list.html:4
+msgid "Crop Support Pools"
+msgstr "పంట మద్దతు నిధులు"
+
+#: templates/support/pool_list.html:17
+msgid "Target:"
+msgstr "లక్ష్యం:"
+
+#: templates/support/pool_list.html:18
+msgid "Raised:"
+msgstr "సేకరించబడింది:"
+
+#: templates/support/pool_list.html:19
+msgid "Created by:"
+msgstr "సృష్టించినవారు:"
+
+#: templates/support/pool_list.html:22
+msgid "Active"
+msgstr "క్రియాశీలం"
+
+#: templates/support/pool_list.html:24
+msgid "Inactive"
+msgstr "నిష్క్రియ"
+
+#: templates/support/pool_list.html:29
+msgid "Created on"
+msgstr "సృష్టించిన తేదీ"
+
+#: templates/support/pool_list.html:38
+msgid "No crop support pools available yet."
+msgstr "ఇప్పటికీ పంట మద్దతు నిధులు అందుబాటులో లేవు."
+
+#: templates/pages/about.html:5
+msgid "About AgriNest"
+msgstr "అగ్రినెస్ట్ గురించి"
+
+#: templates/pages/about.html:6
+msgid "Connecting farmers, reducing waste, building sustainable communities"
+msgstr "వ్యవసాయదారులను కలిపి, వ్యర్థాలను తగ్గించి, స్థిరమైన సమాజాలను నిర్మించడం"
+
+#: templates/pages/about.html:8
+msgid "Our Mission"
+msgstr "మా లక్ష్యం"
+
+#: templates/pages/about.html:9
+msgid "AgriNest is dedicated to creating a sustainable agricultural ecosystem that connects farmers directly with consumers, reduces food waste, and promotes organic farming practices across rural communities."
+msgstr "అగ్రినెస్ట్ వ్యవసాయదారులను నేరుగా వినియోగదారులతో కలిపే, ఆహార వ్యర్థాలను తగ్గించే, మరియు గ్రామీణ సమాజాల్లో సేంద్రీయ వ్యవసాయాన్ని ప్రోత్సహించే స్థిరమైన వ్యవసాయ ఇకోసిస్టమ్ సృష్టించడానికి అంకితమై ఉంది."
+
+#: templates/pages/about.html:11
+msgid "Our Vision"
+msgstr "మా దృష్టి"
+
+#: templates/pages/about.html:12
+msgid "To build a world where every farmer has access to fair markets, every community reduces food waste to zero, and sustainable agriculture thrives through technology and collaboration."
+msgstr "ప్రతి వ్యవసాయదారుకు న్యాయమైన మార్కెట్లకు ప్రాప్తి ఉండే, ప్రతి సమాజం ఆహార వ్యర్థాలను జీరోకు తగ్గించే, మరియు సాంకేతికత మరియు సహకారం ద్వారా స్థిరమైన వ్యవసాయం అభివృద్ధి చెందే ప్రపంచాన్ని నిర్మించడం."
+
+#: templates/pages/about.html:14
+msgid "What We Offer"
+msgstr "మేము అందించేవి"
+
+#: templates/pages/about.html:15
+msgid "Direct Marketplace"
+msgstr "నేరుగా మార్కెట్"
+
+#: templates/pages/about.html:16
+msgid "Connect directly with local farmers and buy fresh, organic produce without middlemen."
+msgstr "స్థానిక వ్యవసాయదారులతో నేరుగా కలవండి మరియు మద్యవర్తులు లేకుండా తాజా, సేంద్రీయ పంటలను కొనండి."
+
+#: templates/pages/about.html:18
+msgid "Zero-Waste Initiative"
+msgstr "జీరో-వేస్ట్ పథకం"
+
+#: templates/pages/about.html:19
+msgid "Reduce food waste by connecting surplus produce with those who need it most."
+msgstr "అధిక పంటలను అత్యంత అవసరమైనవారితో కలిపి ఆహార వ్యర్థాలను తగ్గించండి."
+
+
+
+#: templates/pages/about.html:22
+msgid "Community-driven support system to help farmers during challenging times."
+msgstr "సమాజం ఆధారిత మద్దతు వ్యవస్థ, కష్టకాలంలో వ్యవసాయదారులకు సహాయపడుతుంది."
+
+#: templates/pages/about.html:24
+msgid "Our Impact"
+msgstr "మా ప్రభావం"
+
+#: templates/pages/about.html:25
+msgid "500+"
+msgstr "500+"
+
+#: templates/pages/about.html:26
+msgid "Active Farmers"
+msgstr "క్రియాశీల వ్యవసాయదారులు"
+
+#: templates/pages/about.html:28
+msgid "2000+"
+msgstr "2000+"
+
+#: templates/pages/about.html:29
+msgid "Happy Customers"
+msgstr "సంతోషమైన వినియోగదారులు"
+
+#: templates/pages/about.html:31
+msgid "75%"
+msgstr "75%"
+
+#: templates/pages/about.html:32
+msgid "Waste Reduction"
+msgstr "వ్యర్థాల తగ్గింపు"
+
+#: templates/pages/about.html:34
+msgid "₹50L+"
+msgstr "₹50లక్షల+"
+
+#: templates/pages/about.html:35
+msgid "Farmer Income Increase"
+msgstr "వ్యవసాయదారుల ఆదాయం పెరుగుదల"
+
+#: templates/pages/about.html:37
+msgid "Get In Touch"
+msgstr "మమ్మల్ని సంప్రదించండి"
+
+#: templates/pages/about.html:38
+msgid "Email"
+msgstr "ఈమెయిల్"
+
+#: templates/pages/about.html:39
+msgid "contact@agrinest.com"
+msgstr "contact@agrinest.com"
+
+#: templates/pages/about.html:41
+msgid "Phone"
+msgstr "ఫోన్"
+
+#: templates/pages/about.html:42
+msgid "+91 9876543210"
+msgstr "+91 9876543210"
+
+#: templates/pages/about.html:44
+msgid "Address"
+msgstr "చిరునామా"
+
+#: templates/pages/about.html:45
+msgid "Bhimavaram, Andhra Pradesh, India"
+msgstr "భీమవరం, ఆంధ్రప్రదేశ్, భారత్"
+
+
+#: templates/products/home.html:12
+msgid "Shop by Category"
+msgstr "వర్గాలవారీగా షాపింగ్"
+
+#: templates/products/home.html:92
+msgid "View All"
+msgstr "అన్నీ చూడండి"
+
+#: templates/products/home.html:101
+msgid "Latest Arrivals"
+msgstr "తాజా వస్తువులు"
+
+
+
+#: templates/products/product_list.html:14
+msgid "Filter Products"
+msgstr "ఉత్పత్తులను వడపోశండి"
+
+#: templates/products/product_list.html:19
+msgid "Search"
+msgstr "శోధన"
+
+#: templates/products/product_list.html:20
+msgid "Search products..."
+msgstr "ఉత్పత్తులను శోధించండి..."
+
+#: templates/products/product_list.html:23
+msgid "Category"
+msgstr "వర్గం"
+
+#: templates/products/product_list.html:25
+msgid "All Categories"
+msgstr "అన్ని వర్గాలు"
+
+#: templates/products/product_list.html:30
+msgid "Season"
+msgstr "ఋతువు"
+
+#: templates/products/product_list.html:32
+msgid "All Seasons"
+msgstr "అన్ని ఋతువులు"
+
+#: templates/products/product_list.html:38
+msgid "Wholesale"
+msgstr "మొత్తం అమ్మకం"
+
+#: templates/products/product_list.html:41
+msgid "Filter"
+msgstr "వడపోశు"
+
+#: templates/products/product_list.html:47
+msgid "Search:"
+msgstr "శోధన:"
+
+#: templates/products/product_list.html:60
+msgid "Add"
+msgstr "జోడించు"
+
+
+
+#: templates/products/product_list.html:67
+msgid "No products found matching your criteria."
+msgstr "మీ ప్రమాణాలకు సరిపడే ఉత్పత్తులు కనుగొనబడలేదు."
+
+#: templates/products/product_list.html:68
+msgid "Clear Filters"
+msgstr "ఫిల్టర్లను క్లియర్ చేయండి"
+
+#: templates/products/product_list.html:79
+msgid "First"
+msgstr "మొదటి"
+
+
+
+#: templates/products/product_list.html:88
+msgid "Page"
+msgstr "పేజీ"
+
+#: templates/products/product_list.html:88
+msgid "of"
+msgstr "లో"
+
+
+
+#: templates/products/product_list.html:97
+msgid "Last"
+msgstr "చివరి"
+
+#: templates/products/product_list.html:105
+msgid "No products available yet."
+msgstr "ఇప్పటివరకు ఉత్పత్తులు అందుబాటులో లేవు."
+
+#: templates/products/product_list.html:106
+msgid "Browse Home"
+msgstr "హోమ్ బ్రౌజ్ చేయండి"
+
+#: templates/products/product_list.html:120
+msgid "Added to cart!"
+msgstr "కార్ట్‌లో జోడించబడింది!"
+
+#: templates/products/product_list.html:120
+msgid "items"
+msgstr "అంశాలు"
+
+#: templates/products/product_list.html:122
+msgid "Error adding to cart"
+msgstr "కార్ట్‌లో జోడించడంలో లోపం"
+
+#: templates/products/product_list.html:125
+msgid "Network error. Please try again."
+msgstr "నెట్‌వర్క్ లోపం. దయచేసి మళ్లీ ప్రయత్నించండి."
+
+
+
+msgid "Kharif"
+msgstr "ఖరీఫ్"
+
+msgid "Rabi"
+msgstr "రబీ"
+
+msgid "Zaid"
+msgstr "జైద్"
+
+#: templates/surplus/surplus_list.html:3
+msgid "Zero-Waste Surplus"
+msgstr "జీరో-వెస్ట్ అధికం"
+
+#: templates/surplus/surplus_list.html:9
+msgid "Bengal Gram"
+msgstr "కందిపప్పు"
+
+#: templates/surplus/surplus_list.html:12
+msgid "Discount Price"
+msgstr "తగ్గింపు ధర"
+
+#: templates/surplus/surplus_list.html:13
+msgid "Expiry"
+msgstr "కాలపరిమితం"

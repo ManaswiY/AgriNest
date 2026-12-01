@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% load static i18n %}
+
+{% block title %}
+{% trans "My Profile" %} - {{ block.super }}
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+
+      <div class="card shadow-sm p-4">
+        <h2 class="text-center text-success mb-4">{% trans "My Profile" %}</h2>
+
+        <ul class="list-group list-group-flush mb-4">
+          <li class="list-group-item d-flex justify-content-between">
+            <span>{% trans "Full Name" %}:</span>
+            <span>{{ user.get_full_name }}</span>
+          </li>
+          <li class="list-group-item d-flex justify-content-between">
+            <span>{% trans "Username" %}:</span>
+            <span>{{ user.username }}</span>
+          </li>
+          <li class="list-group-item d-flex justify-content-between">
+            <span>{% trans "Email" %}:</span>
+            <span>{{ user.email }}</span>
+          </li>
+          {% if user.profile.phone_number %}
+          <li class="list-group-item d-flex justify-content-between">
+            <span>{% trans "Phone Number" %}:</span>
+            <span>{{ user.profile.phone_number }}</span>
+          </li>
+          {% endif %}
+          {% if user.profile.address %}
+          <li class="list-group-item d-flex justify-content-between">
+            <span>{% trans "Address" %}:</span>
+            <span>{{ user.profile.address }}</span>
+          </li>
+          {% endif %}
+          {% if user.profile.city %}
+          <li class="list-group-item d-flex justify-content-between">
+            <span>{% trans "City" %}:</span>
+            <span>{{ user.profile.city }}</span>
+          </li>
+          {% endif %}
+          {% if user.profile.state %}
+          <li class="list-group-item d-flex justify-content-between">
+            <span>{% trans "State" %}:</span>
+            <span>{{ user.profile.state }}</span>
+          </li>
+          {% endif %}
+          {% if user.profile.country %}
+          <li class="list-group-item d-flex justify-content-between">
+            <span>{% trans "Country" %}:</span>
+            <span>{{ user.profile.country }}</span>
+          </li>
+          {% endif %}
+        </ul>
+
+        <div class="text-center">
+          <a href="{% url 'accounts:edit_profile' %}" class="btn btn-outline-success">{% trans "Edit Profile" %}</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<style>
+.card {
+  border-radius: 1rem;
+}
+</style>
+{% endblock %}

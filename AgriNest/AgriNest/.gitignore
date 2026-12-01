@@ -1,0 +1,12 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Environment files
+.env
+*.log
+
+# VS Code and system files
+.vscode/
+.DS_Store
+Thumbs.db

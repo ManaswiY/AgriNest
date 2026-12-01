@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>{{ story.title }}</h1>
+<p>by {{ story.author.username }} | {{ story.created_at|date:"d M Y" }}</p>
+<p>{{ story.content }}</p>
+
+<h3>Average Rating: {{ avg_rating|default:"No ratings yet" }}</h3>
+
+{% if user.is_authenticated %}
+  <!-- Add Rating Form -->
+  <form method="post" action="{% url 'stories:add_rating' story.pk %}">
+    {% csrf_token %}
+    <label for="rating">Rate this story:</label>
+    <select name="rating" id="rating" required>
+      <option value="">Select</option>
+      {% for i in "12345" %}
+        <option value="{{ i }}">{{ i }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit">Submit Rating</button>
+  </form>
+
+  <!-- Add Comment Form -->
+  <form method="post" action="{% url 'stories:add_comment' story.pk %}">
+    {% csrf_token %}
+    <textarea name="comment" rows="3" placeholder="Write your comment" required></textarea><br>
+    <button type="submit">Add Comment</button>
+  </form>
+{% else %}
+  <p><a href="{% url 'login' %}">Login</a> to comment or rate this story.</p>
+{% endif %}
+
+<h3>Comments</h3>
+<ul>
+  {% for comment in comments %}
+    <li><strong>{{ comment.user.username }}</strong>: {{ comment.comment }}</li>
+  {% empty %}
+    <li>No comments yet.</li>
+  {% endfor %}
+</ul>
+
+{% endblock %}
